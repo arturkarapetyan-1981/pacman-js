@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man Game - Complete Maps</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4 font-sans">
+    <div id="app" class="w-full max-w-4xl">
+        <!-- Start Page -->
+        <div id="start-page" class="text-center">
+            <h1 class="text-5xl font-bold mb-6 text-yellow-400 drop-shadow-md">PAC-MAN</h1>
+            
+            <div class="flex justify-center mb-10">
+                <div class="pacman w-20 h-20 bg-yellow-400 rounded-full relative">
+                    <div class="absolute top-1/2 right-1/2 w-0 h-0 border-t-10 border-b-10 border-l-10 border-t-transparent border-b-transparent border-l-gray-900 transform -translate-y-1/2"></div>
+                </div>
+            </div>
+            
+            <div class="space-y-4 mb-10">
+                <button id="start-btn" class="block w-full max-w-xs mx-auto bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
+                    START GAME
+                </button>
+                
+                <button id="rules-btn" class="block w-full max-w-xs mx-auto bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
+                    RULES OF GAME
+                </button>
+            </div>
+            
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-white">SELECT DIFFICULTY</h2>
+                <div class="flex justify-center space-x-4">
+                    <label class="flex items-center">
+                        <input type="radio" name="difficulty" value="easy" checked class="mr-2">
+                        <span class="text-green-400">Easy</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="radio" name="difficulty" value="medium" class="mr-2">
+                        <span class="text-yellow-400">Medium</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="radio" name="difficulty" value="hard" class="mr-2">
+                        <span class="text-red-400">Hard</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="flex justify-center space-x-6 mb-6">
+                <div class="flex items-center">
+                    <div class="dot w-4 h-4 rounded-full bg-yellow-300 mr-2"></div>
+                    <span class="text-white">10 points</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="power-pellet w-4 h-4 rounded-full bg-yellow-400 mr-2"></div>
+                    <span class="text-white">50 points</span>
+                </div>
+            </div>
+            
+            <div class="text-white">
+                <p class="mb-2">Use arrow keys to move Pac-Man</p>
+                <p>Eat all the dots while avoiding ghosts!</p>
+            </div>
+        </div>
+        
+        <!-- Game Page (initially hidden) -->
+        <div id="game-page" class="hidden">
+            <div class="flex justify-between items-center mb-4">
+                <div class="text-2xl font-bold text-yellow-400">Score: <span id="score">0</span></div>
+                <div class="flex items-center">
+                    <span class="text-white mr-2">Lives:</span>
+                    <div id="lives-container" class="flex space-x-1">
+                        <div class="w-6 h-6 bg-yellow-400 rounded-full"></div>
+                        <div class="w-6 h-6 bg-yellow-400 rounded-full"></div>
+                        <div class="w-6 h-6 bg-yellow-400 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="game-board" class="bg-black border-4 border-blue-800 rounded-lg overflow-hidden mx-auto"></div>
+            
+            <!-- Mobile Controls -->
+            <div id="mobile-controls" class="mt-6 grid grid-cols-3 gap-2 max-w-xs mx-auto md:hidden">
+                <div></div>
+                <button class="bg-gray-700 text-white p-4 rounded-full touch-control" id="up-btn">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+                <div></div>
+                
+                <button class="bg-gray-700 text-white p-4 rounded-full touch-control" id="left-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div></div>
+                <button class="bg-gray-700 text-white p-4 rounded-full touch-control" id="right-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <div></div>
+                <button class="bg-gray-700 text-white p-4 rounded-full touch-control" id="down-btn">
+                    <i class="fas fa-arrow-down"></i>
+                </button>
+                <div></div>
+            </div>
+            
+            <div class="mt-4 flex justify-center space-x-4">
+                <button id="pause-btn" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-4 rounded">
+                    PAUSE
+                </button>
+                <button id="menu-btn" class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 rounded">
+                    MAIN MENU
+                </button>
+            </div>
+        </div>
+        
+        <!-- Rules Modal (initially hidden) -->
+        <div id="rules-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center hidden modal z-50">
+            <div class="bg-gray-800 rounded-lg max-w-md w-full p-6 mx-4">
+                <h2 class="text-2xl font-bold mb-4 text-yellow-400">Game Rules</h2>
+                <ul class="list-disc list-inside text-white mb-6 space-y-2">
+                    <li>Use arrow keys to move Pac-Man around the maze</li>
+                    <li>Eat all the dots to advance to the next level</li>
+                    <li>Avoid the ghosts - they will chase you!</li>
+                    <li>Eat power pellets (larger dots) to temporarily turn ghosts blue and edible</li>
+                    <li>When blue, eating ghosts gives you extra points</li>
+                    <li>You have three lives - game ends when all lives are lost</li>
+                </ul>
+                <div class="text-center">
+                    <button id="close-rules" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-6 rounded">
+                        GOT IT!
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pause Modal (initially hidden) -->
+        <div id="pause-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center hidden modal z-50">
+            <div class="bg-gray-800 rounded-lg max-w-md w-full p-6 text-center mx-4">
+                <h2 class="text-3xl font-bold mb-4 text-yellow-400">GAME PAUSED</h2>
+                <p class="text-white mb-6">Press resume to continue playing</p>
+                <div class="space-y-3">
+                    <button id="resume-btn" class="block w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-6 rounded">
+                        RESUME
+                    </button>
+                    <button id="menu-btn-2" class="block w-full bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-6 rounded">
+                        MAIN MENU
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Over Modal (initially hidden) -->
+        <div id="gameover-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center hidden modal z-50">
+            <div class="bg-gray-800 rounded-lg max-w-md w-full p-6 text-center mx-4">
+                <h2 id="gameoutcome" class="text-3xl font-bold mb-2 text-red-500">GAME OVER</h2>
+                <p class="text-white mb-4">Your score: <span id="final-score" class="text-yellow-400">0</span></p>
+                <div class="space-y-3">
+                    <button id="restart-btn" class="block w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-6 rounded">
+                        PLAY AGAIN
+                    </button>
+                    <button id="menu-btn-3" class="block w-full bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-6 rounded">
+                        MAIN MENU
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

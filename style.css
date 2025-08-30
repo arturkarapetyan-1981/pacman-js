@@ -1,0 +1,85 @@
+@keyframes pacman-animation {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(-30deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes ghost-float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes dot-pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pellet-glow {
+    0% { transform: scale(1); box-shadow: 0 0 5px #ff0, 0 0 10px #ff0; }
+    50% { transform: scale(1.3); box-shadow: 0 0 15px #ff0, 0 0 20px #ff0; }
+    100% { transform: scale(1); box-shadow: 0 0 5px #ff0, 0 0 10px #ff0; }
+}
+
+@keyframes collect-animation {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+.pacman {
+    animation: pacman-animation 0.5s infinite;
+    transform-origin: center;
+}
+
+.ghost {
+    animation: ghost-float 1s infinite;
+}
+
+.scared {
+    animation: ghost-float 0.5s infinite;
+}
+
+.cell {
+    width: 20px;
+    height: 20px;
+}
+
+.dot {
+    animation: dot-pulse 1.5s infinite;
+}
+
+.power-pellet {
+    animation: pellet-glow 2s infinite;
+}
+
+.collecting {
+    animation: collect-animation 0.3s forwards;
+}
+
+@media (min-width: 640px) {
+    .cell {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cell {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+.modal {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.touch-control {
+    touch-action: none;
+    user-select: none;
+}
+
+#game-board {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
